@@ -5,6 +5,7 @@ import cors from 'cors';
 import { env } from './config/env';
 import { errorHandler } from './middleware/errorHandler';
 import { health } from './routes/health';
+import { userTest } from './routes/userTest';
 
 const app = express();
 
@@ -15,6 +16,7 @@ app.use(express.json({ limit: '1mb' }));
 
 // routes
 app.use('/api/v1', health);
+app.use('/api/v1', userTest);
 
 // 404 handler
 app.use((_req, res) => {
