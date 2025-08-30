@@ -6,6 +6,8 @@ import { env } from './config/env';
 import { errorHandler } from './middleware/errorHandler';
 import { health } from './routes/health';
 import { userTest } from './routes/userTest';
+import { auth } from './routes/auth';
+import { protectedRoutes } from './routes/protected';
 
 const app = express();
 
@@ -17,6 +19,8 @@ app.use(express.json({ limit: '1mb' }));
 // routes
 app.use('/api/v1', health);
 app.use('/api/v1', userTest);
+app.use('/api/v1/auth', auth);
+app.use('/api/v1', protectedRoutes);
 
 // 404 handler
 app.use((_req, res) => {
